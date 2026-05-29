@@ -12,19 +12,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
         body { background-color: #f8f9fa; color: #333; padding-bottom: 90px; }
         
-        /* Loading Indicator */
-        .loading-container { display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; gap: 20px; }
-        .loading-spinner { width: 50px; height: 50px; border: 4px solid #e2e8f0; border-top: 4px solid #00a896; border-radius: 50%; animation: spin 1s linear infinite; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .loading-text { color: #002244; font-size: 16px; }
-        
-        /* Error Container */
-        .error-container { max-width: 500px; margin: 100px auto; background: white; padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
-        .error-container h2 { color: #dc2626; margin-bottom: 15px; }
-        .error-container p { color: #666; margin-bottom: 25px; }
-        .error-container button { background: #00a896; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 14px; }
-        
-        /* Main Website Styles */
         .navbar { background-color: #002244; color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; position: fixed; top: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .menu-icon, .phone-icon a { color: #ffffff; font-size: 24px; cursor: pointer; text-decoration: none; }
         .logo { display: flex; align-items: center; gap: 8px; }
@@ -179,205 +166,164 @@
 </head>
 <body>
 
-<!-- Loading Indicator -->
-<div id="loadingContainer" class="loading-container" style="display: flex;">
-    <div class="loading-spinner"></div>
-    <div class="loading-text">Loading website...</div>
+<header class="navbar" id="homePage">
+    <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-droplet"></i></span>
+        <div class="logo-text">
+            <h1 id="logoText">ProFlow</h1>
+            <p id="logoTagline">24/7 Emergency Plumbing</p>
+        </div>
+    </div>
+    <div class="phone-icon">
+        <a href="tel:123456789" id="headerPhoneLink"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <div class="menu-icon" id="menuBtn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+    <ul>
+        <li><a href="#homePage">Home</a></li>
+        <li><a href="#servicesSection">Services</a></li>
+        <li id="aboutDropdownLi">
+            <div class="has-dropdown">
+                <a href="#storyReviewsSection" style="flex-grow: 1; border-bottom: none;">About Us</a>
+                <div class="dropdown-toggle-btn" id="dropdownToggleBtn"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <ul class="sidebar-submenu">
+                <li><a href="#storyReviewsSection">Our Story</a></li>
+                <li><a href="#projectsSection">Our Projects</a></li>
+                <li><a href="#storyReviewsSection">Reviews</a></li>
+            </ul>
+        </li>
+        <li><a href="#contactSection" style="border-top: 1px solid #002d56;">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero-section">
+    <div class="hero-content">
+        <h2 id="heroTitle">Fast, Reliable & <span class="highlight-yellow" id="heroHighlight">Professional</span> Plumbing Services in Miami</h2>
+        <button class="btn-request" id="heroButton" onclick="openRequestModal()">Request Service</button>
+    </div>
+</section>
+
+<div class="trust-badge-bar">
+    <div class="trust-badge-content">
+        <span class="trust-score" id="trustScore">4.9</span>
+        <div class="trust-stars" id="trustStars"></div>
+        <span class="trust-reviews-count" id="trustReviewsCount">+500 reviews</span>
+    </div>
 </div>
 
-<!-- Main Website Content (Hidden initially) -->
-<div id="mainContent" style="display: none;">
-    <header class="navbar" id="homePage">
-        <div class="logo">
-            <span class="logo-icon"><i class="fa-solid fa-droplet"></i></span>
-            <div class="logo-text">
-                <h1 id="logoText">ProFlow</h1>
-                <p id="logoTagline">24/7 Emergency Plumbing</p>
-            </div>
-        </div>
-        <div class="phone-icon">
-            <a href="tel:123456789" id="headerPhoneLink"><i class="fa-solid fa-phone"></i></a>
-        </div>
-        <div class="menu-icon" id="menuBtn">
-            <i class="fa-solid fa-bars"></i>
-        </div>
-    </header>
-
-    <nav class="sidebar" id="sidebar">
-        <ul>
-            <li><a href="#homePage">Home</a></li>
-            <li><a href="#servicesSection">Services</a></li>
-            <li id="aboutDropdownLi">
-                <div class="has-dropdown">
-                    <a href="#storyReviewsSection" style="flex-grow: 1; border-bottom: none;">About Us</a>
-                    <div class="dropdown-toggle-btn" id="dropdownToggleBtn"><i class="fa-solid fa-chevron-down"></i></div>
-                </div>
-                <ul class="sidebar-submenu">
-                    <li><a href="#storyReviewsSection">Our Story</a></li>
-                    <li><a href="#projectsSection">Our Projects</a></li>
-                    <li><a href="#storyReviewsSection">Reviews</a></li>
-                </ul>
-            </li>
-            <li><a href="#contactSection" style="border-top: 1px solid #002d56;">Contact</a></li>
-        </ul>
-    </nav>
-
-    <section class="hero-section">
-        <div class="hero-content">
-            <h2 id="heroTitle">Fast, Reliable & <span class="highlight-yellow" id="heroHighlight">Professional</span> Plumbing Services in Miami</h2>
-            <button class="btn-request" id="heroButton" onclick="openRequestModal()">Request Service</button>
-        </div>
-    </section>
-
-    <div class="trust-badge-bar">
-        <div class="trust-badge-content">
-            <span class="trust-score" id="trustScore">4.9</span>
-            <div class="trust-stars" id="trustStars"></div>
-            <span class="trust-reviews-count" id="trustReviewsCount">+500 reviews</span>
-        </div>
+<div class="recent-jobs-slider-bar" id="recentJobsSliderBar">
+    <div class="slider-header">
+        <div class="live-pulse"></div>
+        <span id="sliderTitle">Recent Jobs Completed</span>
     </div>
-
-    <div class="recent-jobs-slider-bar" id="recentJobsSliderBar">
-        <div class="slider-header">
-            <div class="live-pulse"></div>
-            <span id="sliderTitle">Recent Jobs Completed</span>
-        </div>
-        <div class="image-slider-container">
-            <div class="image-slider-track" id="sliderTrack"></div>
-        </div>
+    <div class="image-slider-container">
+        <div class="image-slider-track" id="sliderTrack"></div>
     </div>
+</div>
 
-    <div class="image-lightbox-modal" id="imageLightboxModal">
-        <span class="lightbox-close" id="lightboxClose">×</span>
-        <img class="lightbox-content" id="lightboxTargetImg" src="" alt="Enlarged Project View">
+<div class="image-lightbox-modal" id="imageLightboxModal">
+    <span class="lightbox-close" id="lightboxClose">×</span>
+    <img class="lightbox-content" id="lightboxTargetImg" src="" alt="Enlarged Project View">
+</div>
+
+<div class="modal" id="requestModal">
+    <div class="modal-content">
+        <h2><i class="fas fa-calendar-alt" style="color: #00b4d8;"></i> Schedule Service</h2>
+        <div id="formStatus" class="form-status"></div>
+        <form id="requestForm" onsubmit="handleRequestSubmit(event)">
+            <input type="hidden" name="access_key" id="web3KeyRequest">
+            <input type="hidden" name="subject" value="New Service Booking Request - ProFlow">
+            <input type="checkbox" name="botcheck" style="display: none;">
+            <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="John Doe" required></div>
+            <div class="form-group"><label>Phone *</label><input type="tel" name="phone" placeholder="(555) 123-4567" required></div>
+            <div class="form-group"><label>Service Type</label><select name="service" required><option value="">Select a service</option><option>Leak Repair</option><option>Sink Installation</option><option>Toilet Installation</option><option>Drain Unclogging</option><option>Water Heater Installation</option><option>Emergency Service</option></select></div>
+            <div class="form-group"><label>Preferred Time</label><select name="date"><option>Emergency Now</option><option>Today</option><option>Tomorrow</option><option>Flexible</option></select></div>
+            <div class="form-group"><label>Message (optional)</label><textarea name="message" rows="2" placeholder="Describe your plumbing issue..."></textarea></div>
+            <div class="modal-buttons"><button type="submit" id="submitBtn" class="btn-modal-submit"><i class="fas fa-paper-plane"></i> Submit</button><button type="button" class="btn-modal-cancel" onclick="closeRequestModal()">Cancel</button></div>
+        </form>
     </div>
+</div>
 
-    <div class="modal" id="requestModal">
-        <div class="modal-content">
-            <h2><i class="fas fa-calendar-alt" style="color: #00b4d8;"></i> Schedule Service</h2>
-            <div id="formStatus" class="form-status"></div>
-            <form id="requestForm" onsubmit="handleRequestSubmit(event)">
-                <input type="hidden" name="access_key" id="web3KeyRequest">
-                <input type="hidden" name="subject" value="New Service Booking Request - ProFlow">
-                <input type="checkbox" name="botcheck" style="display: none;">
-                <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="John Doe" required></div>
-                <div class="form-group"><label>Phone *</label><input type="tel" name="phone" placeholder="(555) 123-4567" required></div>
-                <div class="form-group"><label>Service Type</label><select name="service" required><option value="">Select a service</option><option>Leak Repair</option><option>Sink Installation</option><option>Toilet Installation</option><option>Drain Unclogging</option><option>Water Heater Installation</option><option>Emergency Service</option></select></div>
-                <div class="form-group"><label>Preferred Time</label><select name="date"><option>Emergency Now</option><option>Today</option><option>Tomorrow</option><option>Flexible</option></select></div>
-                <div class="form-group"><label>Message (optional)</label><textarea name="message" rows="2" placeholder="Describe your plumbing issue..."></textarea></div>
-                <div class="modal-buttons"><button type="submit" id="submitBtn" class="btn-modal-submit"><i class="fas fa-paper-plane"></i> Submit</button><button type="button" class="btn-modal-cancel" onclick="closeRequestModal()">Cancel</button></div>
-            </form>
-        </div>
+<div class="book-modal" id="bookModal">
+    <div class="modal-content">
+        <h2>📅 Get a Quote</h2>
+        <div id="bookFormStatus" class="form-status"></div>
+        <form id="bookNowForm" onsubmit="handleBookNowSubmit(event)">
+            <input type="hidden" name="access_key" id="web3KeyBook">
+            <input type="hidden" name="subject" value="New Appointment Booking">
+            <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Enter your full name" required></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="Enter your phone number" required></div>
+            <div class="form-group"><label>Select Service *</label><select name="service" required><option value="">Choose a service</option><option>Leak Repair</option><option>Drain Cleaning</option><option>Water Heater Repair</option><option>Pipe Installation</option><option>Emergency Plumbing</option><option>Toilet Repair</option></select></div>
+            <div class="form-group"><label>Preferred Time</label><select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+            <div class="form-group"><label>Additional Notes</label><textarea name="message" rows="3" placeholder="Optional details..."></textarea></div>
+            <div class="modal-buttons"><button type="submit" id="bookSubmitBtn" class="btn-submit"><i class="fas fa-calendar-check"></i> Book</button><button type="button" class="btn-cancel" onclick="closeBookModal()">Cancel</button></div>
+        </form>
     </div>
+</div>
 
-    <div class="book-modal" id="bookModal">
-        <div class="modal-content">
-            <h2>📅 Get a Quote</h2>
-            <div id="bookFormStatus" class="form-status"></div>
-            <form id="bookNowForm" onsubmit="handleBookNowSubmit(event)">
-                <input type="hidden" name="access_key" id="web3KeyBook">
-                <input type="hidden" name="subject" value="New Appointment Booking">
-                <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Enter your full name" required></div>
-                <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="Enter your phone number" required></div>
-                <div class="form-group"><label>Select Service *</label><select name="service" required><option value="">Choose a service</option><option>Leak Repair</option><option>Drain Cleaning</option><option>Water Heater Repair</option><option>Pipe Installation</option><option>Emergency Plumbing</option><option>Toilet Repair</option></select></div>
-                <div class="form-group"><label>Preferred Time</label><select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
-                <div class="form-group"><label>Additional Notes</label><textarea name="message" rows="3" placeholder="Optional details..."></textarea></div>
-                <div class="modal-buttons"><button type="submit" id="bookSubmitBtn" class="btn-submit"><i class="fas fa-calendar-check"></i> Book</button><button type="button" class="btn-cancel" onclick="closeBookModal()">Cancel</button></div>
-            </form>
-        </div>
+<section class="services-section" id="servicesSection">
+    <div class="section-title"><span>Our Services</span></div>
+    <div class="services-grid" id="servicesGrid"></div>
+    <div class="more-btn-container"><button class="btn-more" id="loadMoreServicesBtn">More Services</button></div>
+</section>
+
+<section class="projects-section" id="projectsSection">
+    <div class="section-title"><span>Our Recent Projects</span></div>
+    <div id="projectsContainer"></div>
+    <div class="more-btn-container"><button class="btn-more" id="loadMoreProjectsBtn">More Projects</button></div>
+</section>
+
+<section class="areas-section" id="areas-section">
+    <div class="section-title"><span id="areasTitle">Our Service Areas</span></div>
+    <div class="map-wrapper">
+        <iframe id="mapIframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114964.39568019914!2d-80.31185934789547!3d25.782348980170566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a587445013%3A0x1f1130a6f5267d5e!2sMiami%2C%20FL!5e0!3m2!1sen!2sus!4v1715600000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="areas-floating-box"><h4>Miami Locations</h4><ul class="areas-list" id="areasList"></ul></div>
     </div>
+</section>
 
-    <section class="services-section" id="servicesSection">
-        <div class="section-title"><span>Our Services</span></div>
-        <div class="services-grid" id="servicesGrid"></div>
-        <div class="more-btn-container"><button class="btn-more" id="loadMoreServicesBtn">More Services</button></div>
-    </section>
+<section class="story-reviews-section" id="storyReviewsSection">
+    <div class="section-title"><span>Our Story & Reviews</span></div>
+    <div class="story-reviews-grid" id="storyReviewsGrid"></div>
+</section>
 
-    <section class="projects-section" id="projectsSection">
-        <div class="section-title"><span>Our Recent Projects</span></div>
-        <div id="projectsContainer"></div>
-        <div class="more-btn-container"><button class="btn-more" id="loadMoreProjectsBtn">More Projects</button></div>
-    </section>
+<section class="contact-section" id="contactSection">
+    <div class="section-title"><span id="contactTitle">Contact Us</span></div>
+    <div class="contact-grid" id="contactGrid"></div>
+</section>
 
-    <section class="areas-section" id="areas-section">
-        <div class="section-title"><span id="areasTitle">Our Service Areas</span></div>
-        <div class="map-wrapper">
-            <iframe id="mapIframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114964.39568019914!2d-80.31185934789547!3d25.782348980170566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d9b0a587445013%3A0x1f1130a6f5267d5e!2sMiami%2C%20FL!5e0!3m2!1sen!2sus!4v1715600000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            <div class="areas-floating-box"><h4>Miami Locations</h4><ul class="areas-list" id="areasList"></ul></div>
-        </div>
-    </section>
-
-    <section class="story-reviews-section" id="storyReviewsSection">
-        <div class="section-title"><span>Our Story & Reviews</span></div>
-        <div class="story-reviews-grid" id="storyReviewsGrid"></div>
-    </section>
-
-    <section class="contact-section" id="contactSection">
-        <div class="section-title"><span id="contactTitle">Contact Us</span></div>
-        <div class="contact-grid" id="contactGrid"></div>
-    </section>
-
-    <div class="fixed-footer">
-        <div class="footer-buttons-grid">
-            <a href="tel:123456789" class="btn-footer call" id="footerCallLink"><i class="fa-solid fa-phone-flip"></i><span>Call Now</span></a>
-            <button class="btn-footer book" onclick="openBookModal()"><i class="fa-solid fa-calendar-check"></i><span>Book Now</span></button>
-            <a href="#areas-section" class="btn-footer areas" id="footerAreasLink"><i class="fa-solid fa-map-marked-alt"></i><span>Areas</span></a>
-        </div>
+<div class="fixed-footer">
+    <div class="footer-buttons-grid">
+        <a href="tel:123456789" class="btn-footer call" id="footerCallLink"><i class="fa-solid fa-phone-flip"></i><span>Call Now</span></a>
+        <button class="btn-footer book" onclick="openBookModal()"><i class="fa-solid fa-calendar-check"></i><span>Book Now</span></button>
+        <a href="#areas-section" class="btn-footer areas" id="footerAreasLink"><i class="fa-solid fa-map-marked-alt"></i><span>Areas</span></a>
     </div>
 </div>
 
 <script>
     // ============================================
-    // CONFIG FILE METHOD - Simple & Clean
-    // Client only changes config.json once
+    // DIRECT SHEET ID - No loading screens
+    // Client changes the ID below only
     // ============================================
+    
+    // ⭐⭐⭐ العميل يغير الرقم هنا فقط ⭐⭐⭐
+    const SHEET_ID = '1FsTC6G8SUi7cNIklL0ULsMkHKjGC9ssb8OunDpHOR8U';
+    // ⭐⭐⭐ ⭐⭐⭐ ⭐⭐⭐
     
     let sheetData = {};
     
-    // Load config from external JSON file
-    async function loadConfig() {
-        try {
-            console.log('📁 Loading config.json...');
-            const response = await fetch('config.json');
-            if (!response.ok) {
-                throw new Error('config.json not found');
-            }
-            const config = await response.json();
-            const sheetId = config.sheet_id;
-            
-            if (!sheetId) {
-                throw new Error('No sheet_id found in config.json');
-            }
-            
-            console.log('✅ Config loaded, Sheet ID:', sheetId);
-            loadWebsiteData(sheetId);
-            
-        } catch (error) {
-            console.error('❌ Error loading config:', error);
-            document.getElementById('loadingContainer').style.display = 'none';
-            document.body.innerHTML = `
-                <div class="error-container">
-                    <h2>⚠️ Configuration Error</h2>
-                    <p>Could not load config.json file.<br>Make sure the file exists and contains a valid sheet_id.</p>
-                    <p style="font-size:12px; color:#999; margin-top:20px;">config.json should look like: {"sheet_id": "YOUR_SHEET_ID_HERE"}</p>
-                </div>
-            `;
-        }
-    }
-    
-    async function loadWebsiteData(sheetId) {
-        const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
-        console.log('📊 Loading data from Google Sheets...');
+    async function loadWebsiteData() {
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
         
         try {
             const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error('Failed to fetch sheet data');
-            }
+            if (!response.ok) throw new Error('Sheet not found');
             const csvText = await response.text();
             const rows = csvText.split('\n');
-            
-            sheetData = {};
             
             for (let i = 1; i < rows.length; i++) {
                 const cols = rows[i].split(',');
@@ -385,31 +331,17 @@
                     let section = cols[0].replace(/"/g, '').trim();
                     let field = cols[1].replace(/"/g, '').trim();
                     let value = cols.slice(2).join(',').replace(/"/g, '').trim();
-                    
                     if (!sheetData[section]) sheetData[section] = {};
                     sheetData[section][field] = value;
                 }
             }
             
-            console.log('✅ Data loaded successfully');
-            
-            // Hide loading, show website
-            document.getElementById('loadingContainer').style.display = 'none';
-            document.getElementById('mainContent').style.display = 'block';
-            
             applyDataToSite();
             renderAllDynamicContent();
             
         } catch (error) {
-            console.error('❌ Error loading data:', error);
-            document.getElementById('loadingContainer').style.display = 'none';
-            document.body.innerHTML = `
-                <div class="error-container">
-                    <h2>⚠️ Data Loading Error</h2>
-                    <p>Could not load data from Google Sheets.<br>Make sure your sheet is published to web (File → Share → Publish to web → CSV).</p>
-                    <button onclick="location.reload()">🔄 Try Again</button>
-                </div>
-            `;
+            console.error('Error loading data:', error);
+            // Silent fail - site keeps default content
         }
     }
     
@@ -711,8 +643,8 @@
     window.handleRequestSubmit = handleRequestSubmit; window.handleBookNowSubmit = handleBookNowSubmit;
     window.handleQuickContactSubmit = handleQuickContactSubmit;
     
-    // Start: Load config first
-    loadConfig();
+    // Start: Load data immediately (no loading screen)
+    loadWebsiteData();
 </script>
 </body>
 </html>
